@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Cờ Vua – Black &amp; White</title>
+<style>
+:root{color-scheme:dark;--bg:#14110f;--card:#1d1916;--line:#332d27;--tx:#f3ecdf;--mu:#a39886;--gold:#c9a45c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{touch-action:pan-y;-webkit-text-size-adjust:100%;overscroll-behavior:none}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:10px 14px 28px}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+h1{font:700 22px Georgia,serif;margin:0;flex:1}h1 span{color:var(--gold)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px}
+button.p,button.on{background:var(--gold);color:#241a08;border-color:var(--gold);font-weight:600}
+.bar{min-height:58px;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:10px;font:600 17px Georgia,serif;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.board{container-type:inline-size;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;height:min(100vw - 28px,500px);max-width:100%;border:8px solid #5a3a1c;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px #0008;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sq{min-width:0;min-height:0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:9cqw;line-height:1;background:#e6c28b}.sq.d{background:#b5834a}
+.sq.l{box-shadow:inset 0 0 0 100cqw #f2d34f66}.sq.h{box-shadow:inset 0 0 0 100cqw #4fb4f288}.sq.s{box-shadow:inset 0 0 0 100cqw #6fd16f88}.sq.c{box-shadow:inset 0 0 0 100cqw #e5484d99}
+.sq.t::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:#2a1a0a55}.sq.t.x::after{width:88%;height:88%;background:none;border:4px solid #2a1a0a66}
+.pc{z-index:1;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif}.pc.w{color:#fbf4e4;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}.pc.b{color:#17110c;text-shadow:0 0 1px #fff8}
+.co{position:absolute;font:600 10px monospace;color:#5a3a1caa;z-index:2}.co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
+.pl{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}.pl.on{border-color:var(--gold)}
+.dot{width:38px;height:38px;border-radius:50%;flex:none;border:2px solid #0006}.dot.w{background:radial-gradient(circle at 35% 30%,#fff,#cfc5b0)}.dot.b{background:radial-gradient(circle at 35% 30%,#555,#080808)}
+.pi{flex:1;min-width:0}.pi b{font:700 17px Georgia,serif}.pi small{display:block;color:var(--mu);font-size:13px}.cp{font-size:16px;letter-spacing:-2px;min-height:20px;color:var(--mu)}
+.sc{text-align:right}.sc b{font:700 24px monospace}.sc small{display:block;color:var(--mu);font-size:12px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 4px;margin-top:10px}.st small{color:var(--mu);display:block;font-size:13px}.st b{font:700 20px monospace}.st b.g{color:var(--gold)}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;max-height:130px;overflow:auto;font:14px monospace;color:var(--mu);line-height:1.7}.mv i{color:var(--tx);font-style:normal}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}
+#menu{text-align:center;padding-top:20px}#menu h2{font:700 20px Georgia,serif;margin:22px 0 10px}#menu .row button{padding:14px 6px}#menu .big{font-size:76px;color:var(--gold)}
+button:disabled{opacity:.45}
+</style></head><body><div class="w">
+<header><h1>♞ Cờ Vua <span>Black &amp; White</span></h1><button id="rl">Luật chơi</button><button id="sn">Âm: Bật</button></header>
+<div id="menu"><div class="big">♚</div><p style="color:var(--mu)">Đấu cờ vua với máy – chọn độ khó và màu quân</p>
+<h2>Độ khó</h2><div class="row" id="lv"><button data-v="1">Dễ</button><button data-v="2">Vừa</button><button data-v="3">Khó</button></div>
+<h2>Bạn cầm quân</h2><div class="row" id="sd"><button data-v="w">Trắng</button><button data-v="b">Đen</button><button data-v="r">Ngẫu nhiên</button></div>
+<div class="row" style="margin-top:26px"><button class="p" id="go" style="padding:15px">Bắt đầu chơi</button></div></div>
+<div id="game" hidden>
+<div class="bar"><span id="msg"></span><button id="again" class="p" hidden>Chơi lại</button></div>
+<div class="board" id="bd"></div>
+<div class="pl" id="p1"></div><div class="pl" id="p2"></div>
+<div class="st"><div><small>Nước đi</small><b id="n">0</b></div><div><small>Thời gian</small><b id="tm">00:00</b></div><div><small>Vừa đánh</small><b class="g" id="lm">–</b></div></div>
+<div class="mv" id="mv">Chưa có nước đi</div>
+<div class="row"><button id="hn">Gợi ý</button><button id="un">Hoàn tác</button><button id="rs">Menu</button></div>
+</div></div>
+<script>
+const $=i=>document.getElementById(i),col=c=>c?(c<'a'?'w':'b'):'',ok=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+const Nn=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],Kk=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],Dd=[[-1,0],[1,0],[0,-1],[0,1]],Gg=[[-1,-1],[-1,1],[1,-1],[1,1]];
+const U={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},V={p:100,n:320,b:330,r:500,q:900,k:0},INI={p:8,n:2,b:2,r:2,q:1};
+function init(){const b=Array(64).fill(''),k='rnbqkbnr';for(let i=0;i<8;i++){b[i]=k[i];b[8+i]='p';b[48+i]='P';b[56+i]=k[i].toUpperCase()}return{b,t:'w',c:{K:1,Q:1,k:1,q:1},ep:-1}}
+function attacked(s,sq,by){const r=sq>>3,c=sq&7,b=s.b,at=(y,x,ch)=>ok(y,x)&&b[y*8+x]===(by=='w'?ch.toUpperCase():ch),pr=by=='w'?r+1:r-1;
+if(at(pr,c-1,'p')||at(pr,c+1,'p'))return true;
+for(const[d,e]of Nn)if(at(r+d,c+e,'n'))return true;
+for(const[d,e]of Kk)if(at(r+d,c+e,'k'))return true;
+for(const[ds,ps]of[[Dd,'rq'],[Gg,'bq']])for(const[d,e]of ds){let y=r+d,x=c+e;while(ok(y,x)){const q=b[y*8+x];if(q){if(col(q)==by&&ps.includes(q.toLowerCase()))return true;break}y+=d;x+=e}}
+return false}
+function gen(s){const o=[],t=s.t,b=s.b,en=t=='w'?'b':'w';
+for(let i=0;i<64;i++){const ch=b[i];if(col(ch)!=t)continue;const r=i>>3,c=i&7,p=ch.toLowerCase(),add=(y,x,m)=>o.push({f:i,t:y*8+x,...m});
+if(p=='p'){const d=t=='w'?-1:1,st=t=='w'?6:1;
+if(ok(r+d,c)&&!b[(r+d)*8+c]){add(r+d,c);if(r==st&&!b[(r+2*d)*8+c])add(r+2*d,c,{d:1})}
+for(const e of[-1,1])if(ok(r+d,c+e)){const to=(r+d)*8+c+e;if(col(b[to])==en)add(r+d,c+e);else if(to==s.ep)add(r+d,c+e,{e:1})}}
+else if(p=='n'||p=='k'){for(const[d,e]of p=='n'?Nn:Kk)if(ok(r+d,c+e)&&col(b[(r+d)*8+c+e])!=t)add(r+d,c+e);
+if(p=='k'){const R=t=='w'?7:0;if(i==R*8+4&&!attacked(s,i,en)){
+if(s.c[t=='w'?'K':'k']&&!b[R*8+5]&&!b[R*8+6]&&b[R*8+7]&&!attacked(s,R*8+5,en)&&!attacked(s,R*8+6,en))add(R,6,{k:1});
+if(s.c[t=='w'?'Q':'q']&&!b[R*8+3]&&!b[R*8+2]&&!b[R*8+1]&&b[R*8]&&!attacked(s,R*8+3,en)&&!attacked(s,R*8+2,en))add(R,2,{k:1})}}}
+else for(const[d,e]of p=='r'?Dd:p=='b'?Gg:[...Dd,...Gg]){let y=r+d,x=c+e;while(ok(y,x)){const q=b[y*8+x];if(col(q)==t)break;add(y,x);if(q)break;y+=d;x+=e}}}
+return o}
+function apply(s,m){const b=s.b.slice(),ch=b[m.f],t=s.t,c={...s.c};b[m.t]=ch;b[m.f]='';
+if(m.e)b[m.t+(t=='w'?8:-8)]='';
+if(m.k){const R=m.t>>3;if((m.t&7)==6){b[R*8+5]=b[R*8+7];b[R*8+7]=''}else{b[R*8+3]=b[R*8];b[R*8]=''}}
+const p=ch.toLowerCase();if(p=='p'&&((m.t>>3)==0||(m.t>>3)==7))b[m.t]=t=='w'?'Q':'q';
+if(p=='k'){if(t=='w')c.K=c.Q=0;else c.k=c.q=0}
+for(const q of[m.f,m.t]){if(q==63)c.K=0;if(q==56)c.Q=0;if(q==7)c.k=0;if(q==0)c.q=0}
+return{b,t:t=='w'?'b':'w',c,ep:m.d?(m.f+m.t)/2:-1}}
+const chk=(s,t=s.t)=>attacked(s,s.b.indexOf(t=='w'?'K':'k'),t=='w'?'b':'w');
+const legal=s=>gen(s).filter(m=>!chk(apply(s,m),s.t));
+function ev(s){let v=0;for(let i=0;i<64;i++){const ch=s.b[i];if(!ch)continue;const p=ch.toLowerCase(),w=ch<'a',r=i>>3,c=i&7,cn=3-Math.max(Math.abs(r-3.5),Math.abs(c-3.5));let x=V[p];if(p=='n'||p=='b')x+=cn*10;if(p=='p')x+=cn*4+(w?6-r:r-1)*6;if(p=='k')x-=cn*5;v+=w?x:-x}return v}
+const sc=(s,m)=>(s.b[m.t]?V[s.b[m.t].toLowerCase()]*10-V[s.b[m.f].toLowerCase()]/10:0)+(m.e?900:0);
+function nm(s,d,a,b){const ms=legal(s);if(!ms.length)return chk(s)?-9e4-d:0;if(!d)return(s.t=='w'?1:-1)*ev(s);
+ms.sort((x,y)=>sc(s,y)-sc(s,x));for(const m of ms){const v=-nm(apply(s,m),d-1,-b,-a);if(v>=b)return b;if(v>a)a=v}return a}
+function pick(s,d,nz){const ms=legal(s);let best=null,bv=-1e9;ms.sort((x,y)=>sc(s,y)-sc(s,x));
+for(const m of ms){const v=-nm(apply(s,m),d-1,-1e9,1e9)+Math.random()*nz;if(!best||v>bv){bv=v;best=m}}return best}
+const sqn=i=>'abcdefgh'[i&7]+(8-(i>>3));
+function san(s,m){const ch=s.b[m.f],p=ch.toLowerCase();if(m.k)return(m.t&7)==6?'O-O':'O-O-O';const cap=s.b[m.t]||m.e;
+let x=p=='p'?(cap?'abcdefgh'[m.f&7]+'x':''):ch.toUpperCase()+(cap?'x':'');x+=sqn(m.t);if(p=='p'&&((m.t>>3)==0||(m.t>>3)==7))x+='=Q';return x}
+let G,hist,times,sel,lms,hint,me='w',lvl=2,side='w',over,last,busy,timer,snd=true,ac;
+function beep(f,d=.09,ty='triangle'){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const fmt=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+function start(){me=side=='r'?(Math.random()<.5?'w':'b'):side;G=init();hist=[];times={w:0,b:0};sel=-1;lms=[];hint=null;last=null;over=null;busy=false;
+$('menu').hidden=true;$('game').hidden=false;clearInterval(timer);timer=setInterval(()=>{if(!over){times[G.t]++;clock()}},1000);render();if(G.t!=me)ai()}
+function doMove(m){const s=G,sn=san(s,m),ns=apply(s,m),cap=s.b[m.t]||m.e;let suf='';const ms=legal(ns);
+if(chk(ns)){suf=ms.length?'+':'#'}
+hist.push({s,san:sn+suf,last});G=ns;last=[m.f,m.t];sel=-1;lms=[];hint=null;
+if(!ms.length){over=chk(ns)?(s.t==me?'win':'lose'):'draw';beep(over=='lose'?200:700,.5);setTimeout(()=>beep(over=='lose'?150:900,.5),200)}
+else beep(suf?640:cap?170:320,.1,cap?'sawtooth':'triangle');
+render();if(!over&&G.t!=me)ai()}
+function ai(){busy=true;render();setTimeout(()=>{const m=pick(G,lvl,[0,140,15,0][lvl]);busy=false;doMove(m)},60)}
+function clock(){$('tm').textContent=fmt(times.w+times.b);const a=$('c_w'),b=$('c_b');if(a)a.textContent=fmt(times.w);if(b)b.textContent=fmt(times.b)}
+function cards(){const o=me=='w'?'b':'w',mk=(c,isMe)=>{const cnt={},mine=c=='w'?'b':'w';let pts=0,g='';for(const ch of G.b)if(ch&&col(ch)==mine)cnt[ch.toLowerCase()]=(cnt[ch.toLowerCase()]||0)+1;
+for(const p of'qrbnp'){const n=INI[p]-(cnt[p]||0);if(n>0){pts+=n*V[p]/100;g+=(U[p]+'\uFE0E').repeat(n)}}
+return{c,g,pts,html:`<div class="dot ${c}"></div><div class="pi"><b>Quân ${c=='w'?'Trắng':'Đen'}</b>${G.t==c&&!over?' <small style="display:inline;color:var(--gold)">· Lượt đi</small>':''}<small>${isMe?'Bạn':'Máy ('+['','Dễ','Vừa','Khó'][lvl]+')'} · <span id="c_${c}">${fmt(times[c])}</span></small><div class="cp">${g}</div></div><div class="sc"><b>${pts}</b><small>Điểm</small></div>`}};
+const A=mk(o,false),B=mk(me,true);$('p1').innerHTML=A.html;$('p2').innerHTML=B.html;$('p1').className='pl'+(G.t==o&&!over?' on':'');$('p2').className='pl'+(G.t==me&&!over?' on':'')}
+function render(){const inChk=chk(G),ks=inChk?G.b.indexOf(G.t=='w'?'K':'k'):-1;let h='';
+for(let v=0;v<64;v++){const r=v>>3,c=v&7,i=me=='w'?v:63-v,ch=G.b[i],R=i>>3,C=i&7;let cl='sq'+((R+C)%2?' d':'');
+if(last&&(i==last[0]||i==last[1]))cl+=' l';if(hint&&(i==hint[0]||i==hint[1]))cl+=' h';if(i==sel)cl+=' s';if(i==ks)cl+=' c';
+const tg=lms.find(m=>m.t==i);if(tg)cl+=' t'+(ch||tg.e?' x':'');
+h+=`<div class="${cl}" data-i="${i}">${r==7?`<span class="co f">${'abcdefgh'[C]}</span>`:''}${c==0?`<span class="co r">${8-R}</span>`:''}${ch?`<span class="pc ${col(ch)}">${U[ch.toLowerCase()]}\uFE0E</span>`:''}</div>`}
+$('bd').innerHTML=h;
+$('msg').textContent=over=='win'?'Bạn đã thắng! 🎉':over=='lose'?'Bạn đã thua':over=='draw'?'Hòa (hết nước đi)':busy?'Máy đang nghĩ…':(G.t==me?'Đến lượt bạn':'')+(inChk?' · Chiếu!':'');
+$('again').hidden=!over;cards();$('n').textContent=Math.ceil(hist.length/2);$('lm').textContent=hist.length?hist[hist.length-1].san:'–';clock();
+let L='';hist.forEach((e,k)=>{L+=(k%2==0?`${k/2+1}. `:'')+`<i>${e.san}</i> `});$('mv').innerHTML=L||'Chưa có nước đi';$('mv').scrollTop=1e5;
+$('hn').disabled=$('un').disabled=busy||!!over&&false}
+$('bd').onclick=e=>{const q=e.target.closest('.sq');if(!q||over||busy||G.t!=me)return;const i=+q.dataset.i,m=lms.find(x=>x.t==i);
+if(m)return doMove(m);if(col(G.b[i])==me){sel=i;lms=legal(G).filter(x=>x.f==i);hint=null;beep(500,.04)}else{sel=-1;lms=[]}render()};
+$('hn').onclick=()=>{if(busy||over||G.t!=me)return;const m=pick(G,2,0);hint=[m.f,m.t];render()};
+$('un').onclick=()=>{if(busy||!hist.length)return;do{const e=hist.pop();G=e.s;last=e.last}while(G.t!=me&&hist.length);if(G.t!=me){}over=null;sel=-1;lms=[];hint=null;render();if(G.t!=me)ai()};
+$('again').onclick=start;$('rs').onclick=()=>{clearInterval(timer);$('game').hidden=true;$('menu').hidden=false};
+$('go').onclick=start;
+$('sn').onclick=()=>{snd=!snd;$('sn').textContent='Âm: '+(snd?'Bật':'Tắt')};
+$('rl').onclick=()=>alert('Luật cờ vua:\n• Trắng đi trước. Chạm quân rồi chạm ô sáng để đi.\n• Chiếu hết vua đối phương là thắng.\n• Hỗ trợ nhập thành, bắt tốt qua đường, phong hậu tự động.\n• Hết nước đi hợp lệ mà không bị chiếu là hòa.\n• Điểm = giá trị quân đã bắt (Tốt 1, Mã/Tượng 3, Xe 5, Hậu 9).');
+function pickBtn(id,fn){const bs=[...$(id).children];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.v)})}
+pickBtn('lv',v=>lvl=+v);pickBtn('sd',v=>side=v);$('lv').children[1].click();$('sd').children[0].click();
+</script></body></html>
